@@ -349,7 +349,7 @@ func (h *harness) waitReady(t *testing.T) {
 // through the same registry entry.
 func (h *harness) waitModelAlias(t *testing.T) {
 	t.Helper()
-	url := fmt.Sprintf("http://127.0.0.1:%d/v0/management/auth-files/models?name=%s", h.port, kimiAuthFileName)
+	url := fmt.Sprintf("http://127.0.0.1:%d/v8/management/credentials/models?name=%s", h.port, kimiAuthFileName)
 	deadline := time.Now().Add(60 * time.Second)
 	for time.Now().Before(deadline) {
 		req, _ := http.NewRequest(http.MethodGet, url, nil)
